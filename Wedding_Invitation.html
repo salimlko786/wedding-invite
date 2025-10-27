@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #f5e6d3 0%, #d4af87 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #2c5f2d, #3a7a3c);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-family: 'Cormorant Garamond', serif;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #3a7a3c, #2c5f2d);
+        }
+        
+        .card-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1400px;
+        }
+        
+        .card {
+            width: 450px;
+            height: 650px;
+            background: linear-gradient(to bottom, #fffef8 0%, #faf8f0 100%);
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            padding: 35px 30px 30px 30px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #c9a961, #d4af87, #c9a961);
+            animation: shimmer 3s infinite;
+        }
+        
+        .card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #c9a961, #d4af87, #c9a961);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        
+        .corner-design {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 2px solid #c9a961;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.02);
+            }
+        }
+        
+        .corner-design.top-left {
+            top: 20px;
+            left: 20px;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .corner-design.top-right {
+            top: 20px;
+            right: 20px;
+            border-left: none;
+            border-bottom: none;
+        }
+        
+        .corner-design.bottom-left {
+            bottom: 20px;
+            left: 20px;
+            border-right: none;
+            border-top: none;
+        }
+        
+        .corner-design.bottom-right {
+            bottom: 20px;
+            right: 20px;
+            border-left: none;
+            border-top: none;
+        }
+        
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 32px;
+            text-align: center;
+            color: #2c5f2d;
+            margin-bottom: 25px;
+            font-weight: 700;
+            animation: glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(201, 169, 97, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(201, 169, 97, 0.6);
+            }
+        }
+        
+        .divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c9a961, transparent);
+            margin: 15px auto;
+            animation: expand 2s ease-in-out infinite, colorShift 4s ease-in-out infinite;
+        }
+        
+        @keyframes expand {
+            0%, 100% {
+                width: 120px;
+            }
+            50% {
+                width: 140px;
+            }
+        }
+        
+        @keyframes colorShift {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+        
+        .greeting {
+            text-align: center;
+            font-size: 16px;
+            color: #5a5a5a;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+        
+        .couple-section {
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        .bride-name, .groom-name {
+            font-size: 26px;
+            color: #2c5f2d;
+            font-weight: 600;
+            margin: 8px 0;
+            animation: floatIn 1.5s ease-out;
+        }
+        
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .parent-info {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0;
+            font-style: italic;
+        }
+        
+        .with-text {
+            font-size: 20px;
+            color: #c9a961;
+            margin: 15px 0;
+            font-weight: 600;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .invitation-text {
+            text-align: center;
+            font-size: 15px;
+            color: #5a5a5a;
+            line-height: 1.6;
+            margin-top: 20px;
+            font-style: italic;
+        }
+        
+        .page-title {
+            text-align: center;
+            font-size: 26px;
+            color: #2c5f2d;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-decoration: underline;
+            text-decoration-color: #c9a961;
+            text-underline-offset: 8px;
+            animation: slideDown 1s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .program-item {
+            margin: 12px 0;
+            padding: 12px;
+            background: rgba(201, 169, 97, 0.08);
+            border-radius: 8px;
+            border-left: 4px solid #c9a961;
+            animation: slideRight 0.8s ease-out;
+            transition: all 0.3s ease;
+        }
+        
+        .program-item:hover {
+            background: rgba(201, 169, 97, 0.15);
+            transform: translateX(5px);
+        }
+        
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .program-title {
+            font-size: 18px;
+            color: #2c5f2d;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        
+        .program-detail {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            margin: 4px 0;
+        }
+        
+        .compliments {
+            margin-top: 15px;
+            text-align: center;
+            padding: 12px 10px;
+            background: rgba(44, 95, 45, 0.05);
+            border-radius: 10px;
+            border: 2px dashed #c9a961;
+            animation: fadeInUp 1.2s ease-out, borderPulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes borderPulse {
+            0%, 100% {
+                border-color: #c9a961;
+                box-shadow: 0 0 0 rgba(201, 169, 97, 0);
+            }
+            50% {
+                border-color: #d4af87;
+                box-shadow: 0 0 15px rgba(201, 169, 97, 0.3);
+            }
+        }
+        
+        .compliments-title {
+            font-size: 14px;
+            color: #2c5f2d;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            animation: textShine 3s ease-in-out infinite;
+        }
+        
+        @keyframes textShine {
+            0%, 100% {
+                color: #2c5f2d;
+            }
+            50% {
+                color: #3a7a3c;
+            }
+        }
+        
+        .compliments-names {
+            font-size: 13px;
+            color: #5a5a5a;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #c9a961;
+            border-radius: 50%;
+            animation: sparkleFloat 3s ease-in-out infinite;
+            opacity: 0;
+            box-shadow: 0 0 10px #c9a961;
+        }
+        
+        @keyframes sparkleFloat {
+            0%, 100% {
+                opacity: 0;
+                transform: translateY(0) scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-30px) scale(1.5) rotate(180deg);
+            }
+        }
+        
+        .sparkle:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 20%; right: 15%; animation-delay: 0.5s; }
+        .sparkle:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 1s; }
+        .sparkle:nth-child(4) { bottom: 15%; right: 10%; animation-delay: 1.5s; }
+        .sparkle:nth-child(5) { top: 50%; left: 5%; animation-delay: 2s; }
+        .sparkle:nth-child(6) { top: 60%; right: 8%; animation-delay: 2.5s; }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .download-btn {
+                display: none;
+            }
+            .card {
+                page-break-after: always;
+                box-shadow: none;
+            }
+            .card:last-child {
+                page-break-after: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .card {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- <button class="download-btn" onclick="window.print()">📄 Download as PDF</button> -->
+    
+    <div class="card-container">
+        <!-- Page 1: Invitation -->
+        <div class="card">
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            
+            <div class="corner-design top-left"></div>
+            <div class="corner-design top-right"></div>
+            <div class="corner-design bottom-left"></div>
+            <div class="corner-design bottom-right"></div>
+            
+            <div class="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+            
+            <div class="divider"></div>
+            
+            <div class="greeting">
+                With the blessings of Allah,<br>
+                we are pleased to invite you to<br>
+                the wedding ceremony of<br>
+                our beloved daughter
+            </div>
+            
+            <div class="couple-section">
+                <div class="bride-name">Areesha Shafaque</div>
+                <div class="parent-info">D/O Mrs. & Mr. Abubakar Ansari</div>
+                <div class="parent-info">(R/O Madanpura Tanewali Baag, Mau)</div>
+                
+                <div class="with-text">❖ With ❖</div>
+                
+                <div class="groom-name">Ayaz Ahmad</div>
+                <div class="parent-info">S/O Mr. Shamim Ahmad</div>
+                <div class="parent-info">(R/O Domanpura Hibba, Mau)</div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="invitation-text">
+                Your presence will grace the occasion<br>
+                and bring joy to our hearts
+            </div>
+        </div>
+        
+        <!-- Page 2: Programme Details -->
+        <div class="card">
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            
+            <div class="corner-design top-left"></div>
+            <div class="corner-design top-right"></div>
+            <div class="corner-design bottom-left"></div>
+            <div class="corner-design bottom-right"></div>
+            
+            <div class="page-title">Programme Details</div>
+            
+            <div class="program-item">
+                <div class="program-title">Dawate-Taam</div>
+                <div class="program-detail">
+                    Join us for a traditional feast<br>
+                    to celebrate this joyous occasion
+                </div>
+            </div>
+            
+            <div class="program-item">
+                <div class="program-title">Date</div>
+                <div class="program-detail">
+                    Tuesday, 04 November 2025
+                </div>
+            </div>
+            
+            <div class="program-item">
+                <div class="program-title">Time</div>
+                <div class="program-detail">
+                    Lunch from 12:00 p.m. onward
+                </div>
+            </div>
+            
+            <div class="program-item">
+                <div class="program-title">Venue</div>
+                <div class="program-detail">
+                    At Residence<br>
+                    Madanpura Tanewali Baag, Mau
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="compliments">
+                <div class="compliments-title">{With Best Compliment from} :</div>
+                <div class="compliments-names">
+                    ❖ Khalid Zafar ❖<br>
+                    ❖ Alfahad Zafar ❖<br>
+                    ❖ Md. Sadique Zafar ❖
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
